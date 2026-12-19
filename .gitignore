@@ -1,0 +1,9 @@
+movies/data/
+movies/test/
+movies/testData/
+tvapi/indexTvShows/
+tvapi/venv
+tvapi/.venv
+venv/
+*.pyc
+.env

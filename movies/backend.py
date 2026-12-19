@@ -24,7 +24,7 @@ CM = CookieManager()
 app = Flask(__name__)
 CORS(app) # Enables CORS so browser fetch requests aren't blocked
 
-config = configParser.readFile('/var/www/movieSearchWebsite/config.json')
+config = configParser.readFile('/var/www/html/movieSearchWebsite/config.json')
 
 START_CUT=19
 
@@ -272,6 +272,10 @@ def getAdminWebsite():
     if not CM.cookieHasPrivlige(cookieToken, CM.AUTH_ADMIN):
         return redirect(url_for("login"))
     return render_template("testing.html", dynamic_line = "Admin console")
+
+@app.route("/media/<path:location>")
+def streamingFail(location):
+    return jsonify({"error": "The file you were looking for doesn't exist"}), 404
 
 @app.route('/data/get/codecs', methods = ['GET'])
 def getCodecs():

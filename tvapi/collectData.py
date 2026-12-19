@@ -5,7 +5,16 @@ import tvdb_v4_official
 import addLoc
 from progress import printBar
 import time
-tvdb = tvdb_v4_official.TVDB("2509e363-01dc-4d1f-b0f9-5f1fd60910d2")
+from dotenv import load_dotenv
+
+load_dotenv()
+
+TVDB_API_KEY = os.getenv("TVDB_API_KEY")
+
+if not TVDB_API_KEY:
+    raise ValueError("Missing TVDB_API_KEY in environment or .env file")
+
+tvdb = tvdb_v4_official.TVDB(TVDB_API_KEY)
 #get_countries
 #get_all_companies
 #get_series

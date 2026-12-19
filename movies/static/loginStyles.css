@@ -49,6 +49,7 @@ label{
 body {
   /* Animate over 10 seconds, infinitely, in a linear progression */
   animation: hueLoop 25s linear infinite;
+  animation-delay: random(-25s, 0s);
 }
 
 @keyframes hueLoop {

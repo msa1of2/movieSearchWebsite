@@ -1,2 +1,3 @@
+python-dotenv==1.2.4
 tvdb-v4-official==1.1.0
 xmltodict==1.0.4
